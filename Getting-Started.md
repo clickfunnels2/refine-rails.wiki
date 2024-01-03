@@ -63,7 +63,6 @@ class ContactsFilter < Refine::Filter
   end
 end
 ```
-Include the module in your application controller: include Hammerstone::FilterApplicationController
 
 Apply the filter in your contacts_controller
 ```
