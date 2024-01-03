@@ -32,7 +32,7 @@ import jquery from 'jquery'
 window.jQuery = jquery
 window.$ = jquery
 ```
-Implement a Filter class in app/filters that inherits from Hammerstone::Refine::Filter. Use this class to define the conditions that can be filtered.
+Implement a Filter class in app/filters that inherits from Refine::Filter. Use this class to define the conditions that can be filtered.
 Example (Contacts Filter on a Contact Model)
 
 ```
@@ -79,6 +79,6 @@ Apply the filter in your contacts_controller
 ```
 Add the following to your view to render a button that activates the filter. In the example above it would be in contacts/index.
 ```
-<%= render partial: 'hammerstone/filter_builder_dropdown' %>
+<%= render partial: 'refine/filter_builder_dropdown' %>
 ```
 You should see a working filter
