@@ -78,6 +78,6 @@ Apply the filter in your contacts_controller
 ```
 Add the following to your view to render a button that activates the filter. In the example above it would be in contacts/index.
 ```
-<%= render partial: 'refine/filter_builder_dropdown' %>
+<%= render partial: '/filter_builder_dropdown' %>
 ```
 You should see a working filter
