@@ -1,4 +1,3 @@
-# Filters
 The filter class is simply a class extending the `Refine::Filter` which provides all the business logic for your filter. You should have a Filter class defined for every core model you will want to provide filter behavior for. Best practice is to place all filters in the root app directory under `filters`. 
 
 ```
@@ -13,7 +12,7 @@ app/
 config/
 db/
 ```
-## The Filter Class
+# The Filter Class
 The filter class has several important components. Here is an example of an `EmployeesFilter`
 ```
 class EmployeesFilter < Refine::Filter
@@ -35,7 +34,7 @@ end
 
 ```
 
-### Initial Query
+## Initial Query
 The initial_query method is the starting point for every filter. This allows you, as the developer, to add restrictions into the base query that cannot be changed by the end user. In many cases you can simply use an empty model query:
 
 ```
@@ -62,7 +61,7 @@ end
 
 You're welcome to do anything you want in this method, as long as you return an ActiveRecord::Relation.
 
-### Conditions
+## Conditions
 Conditions are where you define what your users can filter on. If you wanted to let your users filter based on the employee's name, you could add a "name" condition.
 ```
 def conditions
@@ -73,7 +72,7 @@ end
 ```
 The package comes with many conditions out of the box that you can use to build your perfect filter. To learn more about conditions, jump to the [TODO: conditions overview]() page.
 
-### Table
+## Table
 
 The table is simple the name of the arel table backing your model. It's simply Model.arel_table. This defaults to initial_query.model.arel_table which should work for the majority of cases.
 ```
@@ -82,7 +81,7 @@ def table
 end
 ```
 
-## Filter Generator
+# Filter Generator
 Refine provides a rails-like generator script for creating new filter classes which was demonstrated in the [installation instructions](https://github.com/clickfunnels2/refine-rails/wiki/Getting-Started#installation). This is meant as a scaffolding helper and should be updated with more complex conditions.
 ```
 rails generate filter [lowercased model name] [attribute_name:condition_type] [attribute_name:condition_type] ...
