@@ -19,11 +19,6 @@ Import the Stimulus Controllers to your application. Typically this is in app/ja
 import { controllerDefinitions as refineControllers } from "@clickfunnels/refine-stimulus"
 application.load(refineControllers)
 ```
-If you are using Tailwind v3 and want to use the provided styles, import the stylesheet in your application. Typically this is in app/assets/stylesheets/application.tailwind.css
-```
-@import '@clickfunnels/refine-stimulus/app/assets/stylesheets/index.tailwind.css';
-
-```
 
 Add jquery (necessary for our custom select elements)
 ```
@@ -80,3 +75,10 @@ Add the following to your view to render a button that activates the filter. In 
 <%= render partial: '/filter_builder_dropdown' %>
 ```
 You should see a working filter
+
+### Optional
+If you are using Tailwind v3 and want to use the provided styles, import the stylesheet in your application. Typically this is in app/assets/stylesheets/application.tailwind.css
+```
+@import '@clickfunnels/refine-stimulus/app/assets/stylesheets/index.tailwind.css';
+
+```
