@@ -1,7 +1,7 @@
 * Installation
 * Basic Usage
-* Core Concepts
-  - Filter
+* [Core Concepts](https://github.com/clickfunnels2/refine-rails/wiki/Core-Concepts)
+  - [Filter](https://github.com/clickfunnels2/refine-rails/wiki/Core-Concepts#filters)
   - Conditions
   - Stabilizers
 * Customization
