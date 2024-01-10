@@ -35,7 +35,11 @@ import jquery from 'jquery'
 window.jQuery = jquery
 window.$ = jquery
 ```
-Implement a Filter class in app/filters that inherits from Refine::Filter. Use this class to define the conditions that can be filtered.
+Implement a Filter class in app/filters that inherits from Refine::Filter or use the generator.
+```
+rails generate filter contact name:text created_at:date id:numeric
+``` 
+Use this class to define the conditions that can be filtered.
 Example (Contacts Filter on a Contact Model)
 
 ```
@@ -43,31 +47,22 @@ Example (Contacts Filter on a Contact Model)
 class ContactsFilter < Refine::Filter
   include Refine::Conditions
   @@default_stabilizer = Refine::Stabilizers::UrlEncodedStabilizer
- 
+
   def initial_query
     Contact.all
   end
- 
-  def automatically_stabilize?
-    true
-  end
- 
-  def table
-    Contact.arel_table
-  end
- 
+
   def conditions
     [
       TextCondition.new("name"),
-      DateCondition.new("created_at").without_clauses([DateCondition::CLAUSE_SET, DateCondition::CLAUSE_NOT_SET]),
-      DateCondition.new("updated_at").without_clauses([DateCondition::CLAUSE_SET, DateCondition::CLAUSE_NOT_SET]),
- 
+      DateCondition.new("created_at"),
+      NumericCondition.new("id"),
     ]
   end
 end
 ```
 
-Apply the filter in your contacts_controller
+Apply the filter in your contacts_controller.
 ```
 # contacts_controller.rb
   def index
