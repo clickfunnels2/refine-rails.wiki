@@ -23,6 +23,11 @@ Import the style sheet in your application. Typically this is in app/assets/styl
 ```
 @import '@clickfunnels/refine-stimulus/app/assets/stylesheets/index.tailwind.css';
 ```
+**Or**
+If you are using tailwind you can add to the app/assets/stylesheets/application.tailwind.css file
+```
+@import '@clickfunnels/refine-stimulus/app/assets/stylesheets/index.tailwind.css';
+```
 
 Add jquery (necessary for our custom select elements)
 ```
