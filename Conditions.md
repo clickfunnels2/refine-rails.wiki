@@ -208,7 +208,7 @@ In most cases, your frontend UI will be built based on data from the backend, bu
 There are several common cases where we handle validation automatically for you, without any extra work on your part.
 
 ## Clauses
-Every condition that uses [TODO clauses]() will validate that the user has selected one of the clauses allowed by the developer.
+Every condition that uses [Clauses](https://github.com/clickfunnels2/refine-rails/wiki/Conditions#clauses) will validate that the user has selected one of the clauses allowed by the developer.
 
 ## OptionCondition
 The OptionCondition will validate that the user has chosen one of the allowed values.
