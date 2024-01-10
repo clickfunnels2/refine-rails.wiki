@@ -109,3 +109,139 @@ The following is valid:
 ```
 TextCondition.new('regional_manager_name').with_attribute('manager.manager.name')
 ```
+
+# Clauses
+In addition to attributes, a basic building block of conditions is "clauses".
+
+The clause is the part of the condition that links the attribute to the data. Let's break that down a bit.
+
+If you have a condition that allows your users to filter based on employee name, then your end users will end up with filters that include criteria like:
+
+* Name equals "Aaron"
+* Name starts with "A"
+* Name does not contain "test"
+The pattern that you can see here is `[attribute] [clause] [value]`.
+
+In the examples above, the `attribute` is "Name". The values are "Aaron", "A", and "test'. The clauses are the words that link the `attributes` to the `values`: "equals", "starts with", and "does not contain".
+
+## Default Clauses
+Every standard condition that uses clauses defines its own set of reasonable defaults for you to use without having to change anything. However, there may be certain conditions where you don't want particular clauses showing up. Refine has provided a number of methods to make that easier for you.
+
+## Excluding Clauses
+If you would like to exclude certain clauses, you can do so by calling the `without_clauses` method.
+```
+TextCondition.new('name')
+  .without_clauses([
+     TextCondition::CLAUSE_SET,
+     TextCondition::CLAUSE_NOT_SET
+  ])
+```
+This will prevent the clauses from being sent to the frontend and shown to your end users. This also prevents them from being valid choices on the backend.
+
+_Note_ - if a new exclusion is added after a filter is already in use as a Stored Filter, it might be possible for the `Refine::InvalidFilterError` to be raised because the clause is no longer available. So it is recommended that you think about which clauses you want before implementing.
+
+## Including Only Certain Clauses
+Instead of excluding clauses, if you'd prefer to strictly include specific clauses, the `only_clauses method` is available to you.
+```
+TextCondition.new('name')
+  .only_clauses([
+     TextCondition::CLAUSE_SET,
+     TextCondition::CLAUSE_NOT_SET
+  ])
+```
+
+With the configuration above, your end users would only be able to choose between the two clauses we've explicitly allowed, the `Is Set` and `Is Not Set` clauses.
+
+## Adding Clauses Back
+If you've excluded clauses that you need to later re-add, you can do that with the `with_clauses` method.
+```
+name_condition = TextCondition.new('name')
+  .without_clauses([
+     TextCondition::CLAUSE_SET,
+     TextCondition::CLAUSE_NOT_SET
+  ])
+ 
+# Later on....
+ 
+name_condition.with_clauses([TextCondition::CLAUSE_SET])
+```
+You can chain `with_clauses`, `without_clauses`, and `only_clauses` in any order that you want, but whatever you call last takes the precedence.
+
+## Constants
+Every standard condition uses clauses, which are represented by class level constants to ease development. We keep the string representations of the clauses as compact as possible so that [TODO stabilized filters]() can be as small as possible.
+
+Any time you need to use a clause, it's recommended that you use the constant:
+```
+# This is good...
+TextCondition::new('name')
+  .only_clauses([
+      TextCondition::CLAUSE_SET,
+      TextCondition::CLAUSE_NOT_SET
+  ])
+ 
+# This is bad...
+TextCondition.new('name')
+  .only_clauses([
+      'st',
+      'nst'
+  ])
+```
+
+## Displays
+communicate via, while the display value is the value you can show to your end users.
+
+For example, for the clause `TextCondition::CLAUSE_STARTS_WITH` the id is `'sw'` and the display is `'Starts With'` by default.
+
+In many cases, you may want to have different display values than the ones we've provided for you. You can use the `remap_clause_displays` method to accomplish that.
+```
+TextCondition.new('name')
+  .remap_clause_displays({
+    TextCondition::CLAUSE_STARTS_WITH: 'begins with',
+    TextCondition::CLAUSE_CONTAINS: 'includes',
+  })
+```
+
+# Validating User Input
+In most cases, your frontend UI will be built based on data from the backend, but it's still important that we validate user input and present validation errors if necessary.
+
+## Automatic Validation
+There are several common cases where we handle validation automatically for you, without any extra work on your part.
+
+## Clauses
+Every condition that uses [TODO clauses]() will validate that the user has selected one of the clauses allowed by the developer.
+
+## OptionCondition
+The OptionCondition will validate that the user has chosen one of the allowed values.
+
+## DateCondition
+The DateCondition will automatically validate that the inputs passed to it are of the appropriate type. If two dates are required, it will ensure that two dates are present.
+
+If your user chooses a relative clause, the DateCondition will validate that the first input is a number and the second input is a direction ("ago" or "from now").
+
+# Querying
+It may be obvious, but it's worth stating: the end goal of this package is to generate a database query that represents the user's intent. That being the case, at some point we will need to take the data that the user has entered on the frontend and use that to build up a query on the backend.
+
+The Condition's `apply` method is where this finally happens.
+
+The most fundamental concept that underpins the entire Refine Filter Builder is that each condition is responsible for binding itself to the query.
+
+That means that we can let the TextCondition concern itself only with text. The TextCondition can worry about things like finding records where
+
+* an attribute starts with `[foo]`
+* an attribute ends with `[foo]`
+* an attribute contains `[foo]` anywhere
+
+while the DateCondition can worry about records where
+
+* an attribute is between `[date 1]` and `[date 2]`
+* an attribute is before `[date 1]`
+* an attribute is after `[date 1]`
+
+Every condition is entirely encapsulated, supplying its own method to add the user's data to the query.
+
+To learn more, take a look at the `apply` method of any of the standard conditions.
+
+# Extending Standard Conditions
+No matter how configurable the standard conditions may be, there are still going to be times when you need to do something custom for your application.
+
+See details of custom conditions and how to create your own [TODO Custom Condition Type]()
