@@ -20,6 +20,9 @@ import { controllerDefinitions as refineControllers } from "@clickfunnels/refine
 application.load(refineControllers)
 ```
 Import the style sheet in your application. Typically this is in app/assets/stylesheets/application.css
+```
+@import '@clickfunnels/refine-stimulus/app/assets/stylesheets/index.tailwind.css';
+```
 
 Add jquery (necessary for our custom select elements)
 ```
