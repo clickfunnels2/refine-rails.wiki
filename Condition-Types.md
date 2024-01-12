@@ -60,7 +60,7 @@ There's no "right" way to represent nulls, every app and every attribute are dif
 * `CLAUSE_NOT_SET` - The attribute is null.
 
 # Date
-See [Date & Date With Time Conditions](https://github.com/clickfunnels2/refine-rails/wiki/Date-Conditions)
+See [Date Conditions](https://github.com/clickfunnels2/refine-rails/wiki/Date-Conditions)
 
 # Date With Time
 The DateWithTimeCondition is an extension of the [DateCondition](https://github.com/clickfunnels2/refine-rails/wiki/Date-Conditions), with the default attribute type set to "date with time".
