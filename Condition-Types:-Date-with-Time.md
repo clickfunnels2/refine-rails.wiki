@@ -1,6 +1,3 @@
-
-# Date With Time Condition
-
 The DateWithTimeCondition is an extension of the [DateCondition](/ruby-docs/date), with the default attribute type set to "date with time". 
 
 Therefore, the following two conditions are equivalent:
