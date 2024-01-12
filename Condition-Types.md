@@ -58,3 +58,21 @@ There's no "right" way to represent nulls, every app and every attribute are dif
 * `CLAUSE_FALSE` - The attribute is `false`. Includes `null` if you have called `nulls_are_false`.
 * `CLAUSE_SET` - The attribute is not null.
 * `CLAUSE_NOT_SET` - The attribute is null.
+
+# Date
+See [Date & Date With Time Conditions](https://github.com/clickfunnels2/refine-rails/wiki/Date-&-DateWithTime-Conditions)
+
+# Date With Time
+The DateWithTimeCondition is an extension of the [DateCondition](https://github.com/clickfunnels2/refine-rails/wiki/Date-&-DateWithTime-Conditions), with the default attribute type set to "date with time".
+
+Therefore, the following two conditions are equivalent:
+```
+# Using the Datetime condition.
+DateWithTimeCondition.new('published_at');
+ 
+# Using the Date condition, but setting the attribute to datetime.
+DateCondition.new('published_at').attribute_is_date_with_time
+```
+To see what else is available to you, please read the [DateCondition](https://github.com/clickfunnels2/refine-rails/wiki/Date-&-DateWithTime-Conditions)
+
+# 
