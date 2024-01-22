@@ -12,6 +12,7 @@
   - [Text](https://github.com/clickfunnels2/refine-rails/wiki/Condition-Types:-Text)
   - [Custom](https://github.com/clickfunnels2/refine-rails/wiki/Condition-Types:-Custom)
 * Customization
+  - [Application Wide Configuration](https://github.com/clickfunnels2/refine-rails/wiki/Application-Wide-Configuration-Options)
 * Best Practices
   - Core
   - Stimulus UI
