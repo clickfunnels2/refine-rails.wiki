@@ -30,12 +30,12 @@ With just a few lines of code in this tiny class, you've given your users the po
 
 For your convenience, we provide a number of common conditions out of the box:
 
-* [TODO Boolean]() - filter on boolean attributes.
-* [TODO Date]() - filter on date attributes.
-* [TODO Date with Time]() - filter on attributes that have a date and time.
-* [TODO Numeric]() - filter on a numeric attribute.
-* [TODO Option]() - filter on an attribute given from a defined set of options.
-* [TODO Text]() - filter on a text attribute.
+* [Boolean](https://github.com/clickfunnels2/refine-rails/wiki/Condition-Types:-Boolean) - filter on boolean attributes.
+* [Date](https://github.com/clickfunnels2/refine-rails/wiki/Condition-Types:-Date) - filter on date attributes.
+* [Date with Time](https://github.com/clickfunnels2/refine-rails/wiki/Condition-Types:-Date-with-Time) - filter on attributes that have a date and time.
+* [Numeric](https://github.com/clickfunnels2/refine-rails/wiki/Condition-Types:-Numeric) - filter on a numeric attribute.
+* [Option](https://github.com/clickfunnels2/refine-rails/wiki/Condition-Types:-Option) - filter on an attribute given from a defined set of options.
+* [Text](https://github.com/clickfunnels2/refine-rails/wiki/Condition-Types:-Text) - filter on a text attribute.
 
 ## Defining a Filter's Conditions
 Every Filter class must implement a `conditions` method which returns the array of available conditions. You are welcome to build that array in any way you want, but usually it makes sense to just return an array, as in our example above.
