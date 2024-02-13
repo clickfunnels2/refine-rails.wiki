@@ -70,9 +70,6 @@ The chainable `with_display` method is available to you as well:
 TextCondition.new('name').with_display('Employee Name')
 ```
 
-## Extending Standard Conditions
-Most of the time it's easiest to extend a standard condition instead of creating a new one from scratch. We have a whole section on [extending standard conditions](https://github.com/clickfunnels2/refine-rails/wiki/Condition-Types:-Custom) that covers that in more detail.
-
 # Attributes
 Almost all of the standard conditions are applied against attributes, which are usually columns in your database.
 
