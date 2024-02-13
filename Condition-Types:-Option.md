@@ -66,7 +66,7 @@ the resulting SQL will be equivalent to
 
 By default we use the option's ID as the value we bind into the query, in this case `10`. This works very well in most cases when you're wanting your users to pick between IDs or enums that you don't mind sending to the frontend.
 
-There are times, however, when you may want not want to send the IDs to the frontend, or the value you're binding to the query is a calculated value that may change over time.
+There are times, however, when you may not want to send the IDs to the frontend, or the value you're binding to the query is a calculated value that may change over time.
 
 Your IDs need to be unique and unchanging, so that the frontend and backend can always tie together, and any stabilized filters continue to work.
 
@@ -92,7 +92,7 @@ OptionCondition.new('branch')
 
 By doing this, you have now disassociated the `id` from the `_value` that gets bound to the query. You are now free to change the values in the future without breaking any stored filters. 
 
-It's also important to remember that the `_value` key *does not* get sent to the frontend, which might be important for your application. [Any keys that a prefixed with an underscore](/conditions/meta#hiding-data-from-the-frontend) are not sent to the frontend.
+It's also important to remember that the `_value` key *does not* get sent to the frontend, which might be important for your application. [Any keys that are prefixed with an underscore](/conditions/meta#hiding-data-from-the-frontend) are not sent to the frontend.
 
 The `_value` can also accept a callback, opening the door for some powerful applications. Imagine a scenario where you wanted be able to filter to employees that are in the same branch as the user running the report. A `branch` has many `contacts`. 
 
