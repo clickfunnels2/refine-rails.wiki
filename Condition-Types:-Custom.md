@@ -1,6 +1,6 @@
 We have done our best to provide you with as many conditions as is possible, but there are going to be times where you may need a different kind of condition that we don't supply out of the box. 
 
-Let's say you have an event table that holds analytics data. These events have an type_id such as "viewed" or "clicked" and each event is tied to a specific contact. A common filter might be "find me all contacts that have viewed a product page for product X". In this filter you want to hold one attribute constant (type_id) *and* filter based on product id. This is a perfect use case for a custom condition. 
+Let's say you have an event table that holds analytics data. These events have a type_id such as "viewed" or "clicked" and each event is tied to a specific contact. A common filter might be "find me all contacts that have viewed a product page for product X". In this filter you want to hold one attribute constant (type_id) *and* filter based on product id. This is a perfect use case for a custom condition. 
 To clarify - you are trying to build the following filter `Find me all contacts with events where (type_id = "viewed" AND product_page_id=(user selectable))`. 
 
 This is different from the following query which can be built with two Refine "out of the box" option conditions:  `Find me all contact with events where type_id="viewed AND all contacts with events where product_page_id=(user selectable)`
@@ -76,7 +76,7 @@ class EventTypeOptionCondition < Refine::Conditions::OptionCondition
 
 ## Developer Validations
 
-To ensure that you things are configured correctly, you can add validations to your class. Remember, it's just a Ruby class! Let's validate that the `type` we set is a valid type.
+You can also add validations to your condition class. Let's validate that the `type` we set is a valid type.
 
 ```ruby
 class EventTypeOptionCondition < Refine::Conditions::OptionCondition 
