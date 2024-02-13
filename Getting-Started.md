@@ -1,4 +1,5 @@
 # Installation
+Refine is primarily meant to be installed within a Rails project (>= 6.0) using Webpack or EsBuild. You are welcome to install in other setups as you are able.
 
 Add the gem to your Gemfile:
 
