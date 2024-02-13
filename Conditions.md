@@ -1,7 +1,7 @@
 # Overview
 Conditions are the fundamental building block of filters. Every filter defines a set of conditions that your users can use to build up their perfect criteria.
 
-Every condition is entirely encapsulated, supplies its own configuration options, its own [TODO: validation]() logic, and its own method to [TODO: apply the user's data to the query]().
+Every condition is entirely encapsulated, supplies its own configuration options, its own [validation](https://github.com/clickfunnels2/refine-rails/wiki/Conditions#validating-user-input) logic, and its own method to [apply the user's data to the query](https://github.com/clickfunnels2/refine-rails/wiki/Conditions#querying).
 
 Imagine you wanted build a filter for Employee records that let your users filter on the employee's name, birthday, and start year. In that case, you would make an Employee filter, with conditions for name, birthday and start year.
 
