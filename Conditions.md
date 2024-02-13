@@ -90,7 +90,7 @@ is exactly the same as:
 DateCondition.new('published_at').with_attribute('published_at')
 ```
 
-If you are [TODO storing your filters](), it is vitally important that your condition's ID never change. If the ID were to change in your code but not in your stored state, the stored data would no longer be able to be matched to the condition.
+If you are [storing your filters](https://github.com/clickfunnels2/refine-rails/wiki/Application-Wide-Configuration-Options#stored-filter-scope), it is vitally important that your condition's ID never change. If the ID were to change in your code but not in your stored state, the stored data would no longer be able to be matched to the condition.
 
 For clarity, you may decide to always explicitly set the attribute using the attribute method, even when the ID and attribute match. That is a perfectly reasonable decision!
 
