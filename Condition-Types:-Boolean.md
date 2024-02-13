@@ -12,7 +12,7 @@ This condition has an `id` of `is_onboarded`, is applied against a column of `is
 
 If you have defined your boolean columns as `nullable` in your schema, the `BooleanCondition` can handle those `nulls` in a few different ways. 
 
-In the following example the `has_allergies` column was created as a nullable boolean. In contrast to the `is_onboarded` column, which is definitely going to always be true or false, the `has_allergies` column could reasonably be `null` if we don't yet know if an employee has any food allergies.  
+In the following example, the `has_allergies` column was created as a nullable boolean. In contrast to the `is_onboarded` column, which is definitely going to always be true or false, the `has_allergies` column could reasonably be `null` if we don't yet know if an employee has any food allergies.  
 
 When it comes to `nullable` columns and the BooleanCondition, you have three options:
 
