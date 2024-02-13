@@ -1,4 +1,5 @@
-The following is an overview of using the Refine initializer 
+The following is an overview of using the Refine initializer.
+ 
 To use these features, you can define an initializer in your rails project as `config/initializers/refine_rails.rb`. Below is an example of one with every available option configured
 
 ```
