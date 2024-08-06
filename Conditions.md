@@ -242,3 +242,16 @@ To learn more, take a look at the `apply` method of any of the standard conditio
 No matter how configurable the standard conditions may be, there are still going to be times when you need to do something custom for your application.
 
 See details of custom conditions and how to create your own [TODO Custom Condition Type]()
+
+# With Meta
+
+the `with_meta` method is a catch-all for extra values being sent into conditions that are not specifically provided by other behaviors. Below are some of the more common examples of this:
+
+## Category
+
+When defining your conditions, you can provide a category option which will automatically group your conditions by the defined category.
+
+```
+ TextCondition.new("email_address")
+          .with_meta({category: "user-details"})
+```
