@@ -255,3 +255,12 @@ When defining your conditions, you can provide a category option which will auto
  TextCondition.new("email_address")
           .with_meta({category: "user-details"})
 ```
+
+## Recommended
+
+When defining conditions, you can supply the meta attribute to surface a copy of the condition in the condition select under the category "Recommended". This allows you to bubble up commonly used or other suggested conditions to the user for highlight. Note this is intended for filters with 10+ conditions.
+
+```
+ TextCondition.new("email_address")
+          .with_meta({recommended: true})
+```
