@@ -81,6 +81,19 @@ def table
 end
 ```
 
+## Category Order (Optional)
+If your filter is using the [Category Meta](https://github.com/clickfunnels2/refine-rails/wiki/Conditions#category), you can define the method `category_order` in your filter. This expects an array of strings that match the list of categories defined in your meta. If this is not defined, Refine will simply order them in the order in which it processes the `conditions` array. Whether this is sorted using `Refine::Rails.configuration.option_condition_ordering` or just in the flat array list order as defined in the Filter class.
+
+```
+def category_order
+    [
+      "Contact Attributes",
+      "Contact Activity",
+      "Custom Attributes"
+    ]
+  end
+```
+
 # Filter Generator
 Refine provides a rails-like generator script for creating new filter classes which was demonstrated in the [installation instructions](https://github.com/clickfunnels2/refine-rails/wiki/Getting-Started#installation). This is meant as a scaffolding helper and should be updated with more complex conditions.
 ```
