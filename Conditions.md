@@ -264,3 +264,27 @@ When defining conditions, you can supply the meta attribute to surface a copy of
  TextCondition.new("email_address")
           .with_meta({recommended: true})
 ```
+
+# With Icon
+
+Icons can be used within the condition selection in the inline UI by use of one of two helper methods
+
+## with_icon_class
+
+when defining your conditions, use `with_icon_class` to prepend the list item with an `<i class={icon_class}></i>` attribute. This is best for use with libraries such as FontAwesome with just use CSS classes to render. 
+
+```
+ TextCondition.new("email_address")
+          .with_icon_class("fa fa-envelope")
+```
+
+
+## with_icon_template
+
+Use this method instead of `with_icon_class` to have more fine-tuned control over the rendering. This allows you to pass in a custom template just for the prepended elements.
+
+```
+ TextCondition.new("email_address")
+          .with_icon_template(template_path: "filters_icons/main", locals: {})
+```
+
